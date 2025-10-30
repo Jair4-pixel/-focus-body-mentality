@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Body Mentality - Entrenamiento Personal Realista</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #FF8C42;
+            --dark: #1A1A1A;
+            --accent: #FFC845;
+            --light: #F5F5F5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #fff;
+            overflow-x: hidden;
+        }
+        .navbar {
+            position: fixed; top: 0; width: 100%;
+            padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+            background: var(--dark);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .logo {
+            font-size: 2rem; font-weight: 900; color: var(--primary);
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+        .nav-menu {
+            display: flex; gap: 2.5rem; list-style: none;
+        }
+        .nav-menu a {
+            color: #fff; text-decoration: none; font-weight: 700;
+            text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; position: relative; transition: all 0.3s ease;
+        }
+        .nav-menu a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 3px; background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        .nav-menu a:hover { color: var(--primary); }
+        .nav-menu a:hover::after { width: 100%; }
+        .cta-nav {
+            background: var(--primary); color: white; padding: 12px 30px; border-radius: 5px; border: none;
+            font-weight: 900; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+        .cta-nav:hover { background: var(--secondary); transform: translateY(-2px); box-shadow: 0 6px 25px rgba(255, 107, 53, 0.6);}
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+            background: linear-gradient(rgba(26, 26, 26, 0.7), rgba(26, 26, 26, 0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070') center/cover;
+        }
+        .hero-content {
+            position: relative; z-index: 10; text-align: center; color: white; padding: 2rem; max-width: 1200px;
+        }
+        .hero h1 { font-size: 6rem; font-weight: 900; margin-bottom: 1.5rem; line-height: 1; text-transform: uppercase; letter-spacing: 3px; }
+        .hero h1 .highlight { color: var(--primary); display: block; font-size: 7rem; }
+        .hero-subtitle { font-size: 1.4rem; margin-bottom: 3rem; font-weight: 400; max-width: 700px; margin-left: auto; margin-right: auto; }
+        .hero-ctas { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary, .btn-outline {
+            padding: 18px 40px; font-size: 1rem; font-weight: 900; border: none; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-block; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);}
+        .btn-primary:hover { background: var(--secondary); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255, 107, 53, 0.6);}
+        .btn-outline { background: transparent; border: 3px solid var(--primary); color: var(--primary);}
+        .btn-outline:hover { background: var(--primary); color: white;}
+        .stats { padding: 80px 5%; background: var(--dark); color: white; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; max-width: 1200px; margin: 0 auto; }
+        .stat-card { text-align: center; padding: 2rem; background: rgba(255, 255, 255, 0.05); border: 2px solid rgba(255, 107, 53, 0.3); transition: all 0.3s ease; }
+        .stat-card:hover { transform: translateY(-10px); background: rgba(255, 107, 53, 0.1); border-color: var(--primary);}
+        .stat-number { font-size: 2.3rem; font-weight: 900; color: var(--primary); margin-bottom: 0.5rem;}
+        .stat-label { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .services { padding: 100px 5%; background: white; }
+        .section-title { text-align: center; font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem; color: var(--dark); text-transform: uppercase; letter-spacing: 2px;}
+        .section-title span { color: var(--primary); }
+        .section-subtitle { text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 4rem; font-weight: 400; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1400px; margin: 0 auto; }
+        .service-card { background: white; border: 3px solid #f0f0f0; transition: all 0.3s ease; position: relative; overflow: hidden;}
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: var(--primary); transform: scaleX(0); transition: transform 0.3s ease;}
+        .service-card:hover::before { transform: scaleX(1);}
+        .service-card:hover { border-color: var(--primary); box-shadow: 0 20px 40px rgba(0,0,0,0.1);}
+        .service-img { width: 100%; height: 250px; object-fit: cover; }
+        .service-content { padding: 2rem;}
+        .service-card h3 { font-size: 1.6rem; font-weight: 900; margin-bottom: 1rem; color: var(--dark); text-transform: uppercase;}
+        .service-card p { color: #666; margin-bottom: 1.5rem; line-height: 1.6;}
+        .service-price { font-size: 2.5rem; font-weight: 900; color: var(--primary); margin-bottom: 1rem;}
+        .service-price span { font-size: 1rem; color: #999;}
+        .feature-list { list-style: none; margin: 1.5rem 0; }
+        .feature-list li { padding: 0.6rem 0; color: #555; font-weight: 600; position: relative; padding-left: 2rem; }
+        .feature-list li::before { content: '✓'; position: absolute; left: 0; color: var(--primary); font-weight: 900; font-size: 1.2rem; }
+        .why-us { padding: 100px 5%; background: var(--dark); color: white;}
+        .why-us-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; max-width: 1400px; margin: 0 auto;}
+        .why-card { background: rgba(255, 255, 255, 0.05); padding: 2.5rem; border: 2px solid rgba(255, 107, 53, 0.3); transition: all 0.3s ease;}
+        .why-card:hover { background: rgba(255, 107, 53, 0.1); border-color: var(--primary); transform: translateY(-10px);}
+        .why-card h3 { font-size: 1.4rem; margin-bottom: 1rem; font-weight: 900; text-transform: uppercase;}
+        .why-card p { line-height: 1.7; font-weight: 400;}
+        .pricing { padding: 100px 5%; background: var(--light);}
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; max-width: 1400px; margin: 0 auto;}
+        .price-card { background: white; padding: 3rem; border: 3px solid #e0e0e0; transition: all 0.3s ease; position: relative;}
+        .price-card:hover { border-color: var(--primary); box-shadow: 0 20px 40px rgba(0,0,0,0.1);}
+        .price-card.featured { background: var(--dark); color: white; border-color: var(--primary); transform: scale(1.05);}
+        .price-card.featured:hover { transform: scale(1.07);}
+        .badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: 8px 25px; font-weight: 900; font-size: 0.8rem; text-transform: uppercase;}
+        .price-name { font-size: 1.6rem; font-weight: 900; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px;}
+        .price-value { font-size: 4rem; font-weight: 900; margin-bottom: 0.5rem; color: var(--primary);}
+        .price-card.featured .price-value { color: var(--primary);}
+        .price-period { color: #999; margin-bottom: 2rem; font-weight: 600;}
+        .price-card.featured .price-period { color: #ccc;}
+        .price-features { list-style: none; margin-bottom: 2rem; }
+        .price-features li { padding: 0.7rem 0; border-bottom: 1px solid #f0f0f0; font-weight: 600; }
+        .price-card.featured .price-features li { border-bottom: 1px solid rgba(255,255,255,0.1);}
+        .price-btn { width: 100%; padding: 15px; border: none; font-weight: 900; cursor: pointer; transition: all 0.3s ease; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;}
+        .price-card:not(.featured) .price-btn { background: var(--primary); color: white;}
+        .price-card.featured .price-btn { background: var(--primary); color: white;}
+        .price-btn:hover { background: var(--secondary); transform: scale(1.02);}
+        .testimonial { padding: 100px 5%; background: white;}
+        .testimonial-card { max-width: 900px; margin: 0 auto; background: var(--light); padding: 4rem; border-left: 5px solid var(--primary);}
+        .testimonial-text { font-size: 1.3rem; line-height: 1.8; color: #555; font-style: italic; margin-bottom: 2rem;}
+        .testimonial-author { font-size: 1.1rem; font-weight: 900; color: var(--primary); text-transform: uppercase;}
+        .cta-final { padding: 100px 5%; background: var(--primary); color: white; text-align: center;}
+        .cta-final h2 { font-size: 3.5rem; font-weight: 900; margin-bottom: 1.5rem; text-transform: uppercase;}
+        .cta-final p { font-size: 1.3rem; margin-bottom: 3rem;}
+        footer { background: var(--dark); color: white; padding: 4rem 5% 2rem;}
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; max-width: 1400px; margin: 0 auto 3rem;}
+        .footer-section h3 { color: var(--primary); margin-bottom: 1.5rem; font-weight: 900; text-transform: uppercase;}
+        .footer-section ul { list-style: none;}
+        .footer-section li { margin-bottom: 0.8rem; font-weight: 500;}
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); font-weight: 500;}
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; width: 70px; height: 70px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: white; text-decoration: none; box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5); z-index: 999; transition: all 0.3s ease;}
+        .whatsapp-float:hover { transform: scale(1.1);}
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero h1 .highlight { font-size: 4rem; }
+            .section-title { font-size: 2.5rem; }
+            .nav-menu { display: none; }
+            .services-grid, .pricing-grid { grid-template-columns: 1fr; }
+            .price-card.featured { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">FOCUS BODY</div>
+        <ul class="nav-menu">
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#precios">Precios</a></li>
+            <li><a href="#porque">¿Por qué?</a></li>
+        </ul>
+        <button class="cta-nav" onclick="scrollTo('#precios')">Prueba Gratis</button>
+    </nav>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ENTRENAMIENTO<span class="highlight">REALISTA</span></h1>
+            <p class="hero-subtitle">Para personas reales. Con objetivos reales. Sin falsas promesas.</p>
+            <div class="hero-ctas">
+                <a href="#precios" class="btn-primary">CLASE GRATIS</a>
+                <a href="#servicios" class="btn-outline">Ver Servicios</a>
+            </div>
+        </div>
+    </section>
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">ENFOQUE</div>
+                <div class="stat-label">Real y sostenible</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">6-12</div>
+                <div class="stat-label">Semanas para ver progreso</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">PERSONAS</div>
+                <div class="stat-label">Vida normal, genética normal</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">PLANES</div>
+                <div class="stat-label">100% personalizados</div>
+            </div>
+        </div>
+    </section>
+    <section class="services" id="servicios">
+        <h2 class="section-title">NUESTROS <span>SERVICIOS</span></h2>
+        <p class="section-subtitle">Programas diseñados para tu ritmo de vida</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070" alt="Personal" class="service-img">
+                <div class="service-content">
+                    <h3>PERSONAL 1:1</h3>
+                    <p>Sesiones completamente personalizadas según tu nivel y objetivos reales.</p>
+                    <div class="service-price">S/50 <span>/sesión</span></div>
+                    <ul class="feature-list">
+                        <li>Evaluación física completa</li>
+                        <li>Plan personalizado</li>
+                        <li>Seguimiento semanal</li>
+                        <li>Ajustes continuos</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070" alt="Semi Personal" class="service-img">
+                <div class="service-content">
+                    <h3>SEMI-PERSONAL</h3>
+                    <p>Máximo 3 personas. Atención personalizada a precio accesible.</p>
+                    <div class="service-price">S/35 <span>/sesión</span></div>
+                    <ul class="feature-list">
+                        <li>Grupos reducidos (máx 3)</li>
+                        <li>Ambiente motivador</li>
+                        <li>Rutinas adaptadas</li>
+                        <li>Costo compartido</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=2070" alt="Online" class="service-img">
+                <div class="service-content">
+                    <h3>COACHING ONLINE</h3>
+                    <p>Seguimiento remoto con planes y soporte diario.</p>
+                    <div class="service-price">S/120 <span>/mes</span></div>
+                    <ul class="feature-list">
+                        <li>Plan semanal de ejercicios</li>
+                        <li>Guía nutricional básica</li>
+                        <li>Soporte por WhatsApp</li>
+                        <li>Videollamadas semanales</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=2053" alt="Nutrición" class="service-img">
+                <div class="service-content">
+                    <h3>NUTRICIÓN</h3>
+                    <p>Planes sostenibles adaptados a tu presupuesto.</p>
+                    <div class="service-price">S/100 <span>/mes</span></div>
+                    <ul class="feature-list">
+                        <li>Menús flexibles</li>
+                        <li>Según tu presupuesto</li>
+                        <li>Lista de compras</li>
+                        <li>Ajustes mensuales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="why-us" id="porque">
+        <h2 class="section-title" style="color: white;">¿POR QUÉ <span style="color: var(--primary);">NOSOTROS?</span></h2>
+        <p class="section-subtitle" style="color: #ccc;">Propuesta de valor diferenciada</p>
+        <div class="why-us-grid">
+            <div class="why-card">
+                <h3>🎯 SIN FALSAS PROMESAS</h3>
+                <p>Te decimos la verdad sobre tu genética y tiempos reales.</p>
+            </div>
+            <div class="why-card">
+                <h3>⚡ 100% REALISTA</h3>
+                <p>Planes para personas con trabajos y vida real.</p>
+            </div>
+            <div class="why-card">
+                <h3>👨‍⚕️ BASE CIENTÍFICA</h3>
+                <p>Metodología respaldada por evidencia real.</p>
+            </div>
+            <div class="why-card">
+                <h3>🤝 SEGUIMIENTO REAL</h3>
+                <p>No te abandonamos. Ajustes constantes.</p>
+            </div>
+            <div class="why-card">
+                <h3>💰 PRECIO JUSTO</h3>
+                <p>Sin letra pequeña ni cargos ocultos.</p>
+            </div>
+            <div class="why-card">
+                <h3>🏆 METAS ALCANZABLES</h3>
+                <p>Objetivos que realmente puedes cumplir.</p>
+            </div>
+        </div>
+    </section>
+    <section class="testimonial">
+        <h2 class="section-title">EJEMPLO <span>TESTIMONIO</span></h2>
+        <div class="testimonial-card">
+            <p class="testimonial-text">
+                "Este es un ejemplo de testimonio para el prototipo. En un caso real, aquí aparecería la experiencia genuina de un cliente que ha logrado resultados sostenibles."
+            </p>
+            <div class="testimonial-author">— CLIENTE DE EJEMPLO (PROTOTIPO)</div>
+        </div>
+    </section>
+    <section class="pricing" id="precios">
+        <h2 class="section-title">PLANES Y <span>PRECIOS</span></h2>
+        <p class="section-subtitle">Elige el plan que mejor se adapte a ti (Precios referenciales)</p>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3 class="price-name">BÁSICO</h3>
+                <div class="price-value">S/120</div>
+                <p class="price-period">por mes</p>
+                <ul class="price-features">
+                    <li>✓ Coaching online</li>
+                    <li>✓ Plan semanal de ejercicios</li>
+                    <li>✓ Guía nutricional</li>
+                    <li>✓ 1 videollamada/semana</li>
+                </ul>
+                <button class="price-btn">CLASE DE PRUEBA</button>
+            </div>
+            <div class="price-card featured">
+                <span class="badge">MÁS POPULAR</span>
+                <h3 class="price-name">SEMI-PERSONAL</h3>
+                <div class="price-value">S/280</div>
+                <p class="price-period">por mes (2 sesiones/semana)</p>
+                <ul class="price-features">
+                    <li>✓ 8 sesiones semi-personales</li>
+                    <li>✓ Máximo 3 personas</li>
+                    <li>✓ Evaluación inicial</li>
+                    <li>✓ Plan nutricional incluido</li>
+                    <li>✓ Soporte por WhatsApp</li>
+                </ul>
+                <button class="price-btn">CLASE GRATIS</button>
+            </div>
+            <div class="price-card">
+                <h3 class="price-name">PERSONAL</h3>
+                <div class="price-value">S/400</div>
+                <p class="price-period">por mes (2 sesiones/semana)</p>
+                <ul class="price-features">
+                    <li>✓ 8 sesiones personales 1:1</li>
+                    <li>✓ Evaluación completa</li>
+                    <li>✓ Nutrición personalizada</li>
+                    <li>✓ Soporte prioritario</li>
+                    <li>✓ Ajustes semanales</li>
+                </ul>
+                <button class="price-btn">CONTACTAR</button>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 2rem; color: #999; font-size: 0.9rem;">*Precios estimados para prototipo. Sujetos a validación de mercado.</p>
+    </section>
+    <section class="cta-final">
+        <h2>¿LISTO PARA EL CAMBIO REAL?</h2>
+        <p>Sin excusas. Sin promesas falsas. Solo resultados sostenibles.<br><strong>PRUEBA UNA CLASE COMPLETAMENTE GRATIS</strong></p>
+        <div class="hero-ctas">
+            <a href="https://wa.me/51999999999" class="btn-primary">📱 WHATSAPP</a>
+            <a href="#precios" class="btn-outline" style="color: white; border-color: white;">VER PLANES</a>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>FOCUS BODY MENTALITY</h3>
+                <p>Prototipo de proyecto fitness con enfoque realista y profesional.</p>
+                <p><strong>Universidad Peruana Cayetano Heredia</strong></p>
+            </div>
+            <div class="footer-section">
+                <h3>SERVICIOS</h3>
+                <ul>
+                    <li>Entrenamiento Personal</li>
+                    <li>Semi-Personal</li>
+                    <li>Coaching Online</li>
+                    <li>Planes Nutricionales</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>CONTACTO</h3>
+                <ul>
+                    <li>📱 +51 999 999 999</li>
+                    <li>📧 info@focusbodymentality.pe</li>
+                    <li>📍 Lima, Perú</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>EQUIPO</h3>
+                <ul>
+                    <li>Jair Uriel Anacleto Gómez</li>
+                    <li>Ashly Ayasta García</li>
+                    <li>Manuel Montoya Vargas</li>
+                    <li>Sayumi Nayelli Saldaña Poma</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Focus Body Mentality - Prototipo de Proyecto. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <a href="https://wa.me/51999999999" class="whatsapp-float" target="_blank">📱</a>
+    <script>
+        function scrollTo(selector) {
+            document.querySelector(selector).scrollIntoView({ behavior: 'smooth' });
+        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.service-card, .price-card, .why-card, .stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
